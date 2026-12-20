@@ -1,10 +1,10 @@
-<a href="https://verma0118.github.io"><img src="assets/banner.jpg" alt="Aarav Verma. Aerospace Engineering at UIUC with a minor in Computer Science. UAV hardware, structural analysis, and the software that flies it. Currently project manager on the Haylon Technologies interceptor UAV at NOBE." width="100%"></a>
+<a href="https://verma0118.github.io"><img src="assets/header.svg" alt="Aarav Verma. Aerospace Engineering at UIUC with a minor in Computer Science. UAV hardware, structural analysis, and the software that flies it. Currently project manager on the Haylon Technologies interceptor UAV at NOBE." width="100%"></a>
 
 <p align="center">
-  <a href="https://verma0118.github.io"><b>Portfolio</b></a> &nbsp;·&nbsp;
-  <a href="https://verma0118.github.io/resume.pdf"><b>Resume</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/aaravverma0118"><b>LinkedIn</b></a> &nbsp;·&nbsp;
-  <a href="mailto:aarav.verma.eng0118@gmail.com"><b>Email</b></a>
+  <a href="https://verma0118.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-verma0118.github.io-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
+  <a href="https://verma0118.github.io/resume.pdf"><img alt="Resume" src="https://img.shields.io/badge/Resume-PDF-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
+  <a href="https://www.linkedin.com/in/aaravverma0118"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-aaravverma0118-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
+  <a href="mailto:aarav.verma.eng0118@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-aarav.verma.eng0118-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
 </p>
 
 ## Currently working on
@@ -20,6 +20,8 @@ Haylon builds hybrid battery systems for defense and electric aerospace, and par
 - Direct development of a Python vision pipeline that locks onto a test drone and reports live distance, bearing, and time to intercept, built to steer the UAV through an ESP32 via Betaflight MSP Override.
 
 [Build log, analysis and reviews](https://verma0118.github.io/haylon-fea) · [Project paper (PDF)](https://verma0118.github.io/papers/haylon-interceptor-paper.pdf) · [Intercept sim](https://github.com/Verma0118/haylon-intercept-sim)
+
+<img src="assets/numbers.svg" alt="Haylon interceptor by the numbers: 6 developers led, 3 build sessions, 5 FEA studies reviewed, a 0.995 safety factor caught, and a 31-page project paper." width="100%">
 
 ## Selected work
 
@@ -73,6 +75,10 @@ Drivetrain frame and rear swingarm in SolidWorks, reverse-engineered from the 20
 
 ## Toolbox
 
-**CAD & Design:** Siemens NX, SolidWorks, Fusion 360, Onshape, GD&T (ASME Y14.5), 3D printing (PLA, ABS)<br>
-**Simulation & Analysis:** ANSYS FEA, ANSYS Fluent, MATLAB (PDE Toolbox), Simulink<br>
-**Software:** Python (NumPy, Matplotlib, OpenCV, YOLO), MATLAB, TypeScript, React
+<img src="assets/toolbox.svg" alt="Toolbox. CAD and design: Siemens NX, SolidWorks, Fusion 360, Onshape, GD&T, 3D printing. Simulation and analysis: ANSYS FEA, ANSYS Fluent, MATLAB PDE Toolbox, Simulink. Software: Python, MATLAB, TypeScript, React, OpenCV, Betaflight." width="100%">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Verma0118/Verma0118/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Verma0118/Verma0118/output/snake-light.svg">
+  <img alt="Contribution graph animated as a snake eating the squares" src="https://raw.githubusercontent.com/Verma0118/Verma0118/output/snake-dark.svg" width="100%">
+</picture>

@@ -26,24 +26,24 @@ Haylon builds hybrid battery systems for defense and electric aerospace, and par
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://verma0118.github.io/haylon-fea#entry-2"><img src="https://verma0118.github.io/projects/build/assembled-front.jpg" alt="The fully assembled interceptor standing on its landing legs, with the black fuselage, four arms and red motor caps" width="100%"></a>
+      <a href="https://verma0118.github.io/haylon-fea#entry-2"><img src="assets/build.jpg" alt="The fully assembled interceptor standing on its landing legs, with the black fuselage, four arms and red motor caps" width="100%"></a>
       <br><b>Interceptor build</b>
       <br>Four build entries from printed parts to an airframe that arms in Betaflight and spins all four motors.
     </td>
     <td width="50%" valign="top">
-      <a href="https://verma0118.github.io/haylon-fea#analysis"><img src="https://verma0118.github.io/projects/fea/camera-stress.png" alt="Von Mises stress plot of the interceptor camera mount under a side impact, peaking near PLA yield at the attachment corner" width="100%"></a>
+      <a href="https://verma0118.github.io/haylon-fea#analysis"><img src="assets/fea.jpg" alt="Von Mises stress plot of the interceptor camera mount under a side impact, peaking near PLA yield at the attachment corner" width="100%"></a>
       <br><b>Interceptor stress analysis</b>
       <br>Five MATLAB PDE Toolbox studies; the camera mount came back at a 0.99 safety factor and was flagged for reinforcement.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Verma0118/haylon-intercept-sim"><img src="https://verma0118.github.io/projects/sim-guidance.jpg" alt="Haylon Intercept Sim during the guidance phase, with the interceptor tracking an inbound target" width="100%"></a>
+      <a href="https://github.com/Verma0118/haylon-intercept-sim"><img src="assets/sim.jpg" alt="Haylon Intercept Sim during the guidance phase, with the interceptor tracking an inbound target" width="100%"></a>
       <br><b>Haylon Intercept Sim</b>
       <br>Browser simulation of the interceptor's guidance law against straight, weaving, and erratic targets, built before any hardware.
     </td>
     <td width="50%" valign="top">
-      <a href="https://verma0118.github.io/#simulation-projects"><img src="https://verma0118.github.io/projects/simulink-response.png" alt="Pitch angle response to a step command with sensor noise and a wind disturbance" width="100%"></a>
+      <a href="https://verma0118.github.io/#simulation-projects"><img src="assets/controller.jpg" alt="Pitch angle response to a step command with sensor noise and a wind disturbance" width="100%"></a>
       <br><b>Cascaded flight controller</b>
       <br>Simulink rate/angle PID for a multi-axis UAV, cutting peak overshoot from 40% to 10%.
     </td>

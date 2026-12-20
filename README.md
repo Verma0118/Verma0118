@@ -3,8 +3,8 @@
 <p align="center">
   <a href="https://verma0118.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-verma0118.github.io-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
   <a href="https://verma0118.github.io/resume.pdf"><img alt="Resume" src="https://img.shields.io/badge/Resume-PDF-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
-  <a href="https://www.linkedin.com/in/aaravverma0118"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-aaravverma0118-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
-  <a href="mailto:aarav.verma.eng0118@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-aarav.verma.eng0118-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
+  <a href="https://www.linkedin.com/in/aaravverma0118"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
+  <a href="mailto:aarav.verma.eng0118@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Say_hi-6CC497?style=for-the-badge&labelColor=23262B&color=2E3236"></a>
 </p>
 
 ## Currently working on

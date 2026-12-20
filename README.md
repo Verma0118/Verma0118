@@ -1,39 +1,78 @@
-# Hi, I'm Aarav
+<a href="https://verma0118.github.io"><img src="assets/banner.jpg" alt="Aarav Verma. Aerospace Engineering at UIUC with a minor in Computer Science. UAV hardware, structural analysis, and the software that flies it. Currently project manager on the Haylon Technologies interceptor UAV at NOBE." width="100%"></a>
 
-Aerospace Engineering student at the University of Illinois Urbana-Champaign (Grainger), minoring in Computer Science. I work on UAV hardware, structural analysis, and the software that flies the hardware.
+<p align="center">
+  <a href="https://verma0118.github.io"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://verma0118.github.io/resume.pdf"><b>Resume</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/aaravverma0118"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="mailto:aarav.verma.eng0118@gmail.com"><b>Email</b></a>
+</p>
 
-**Portfolio:** [verma0118.github.io](https://verma0118.github.io) · **LinkedIn:** [linkedin.com/in/aaravverma0118](https://www.linkedin.com/in/aaravverma0118) · **Email:** aarav.verma.eng0118@gmail.com
+## Currently working on
 
----
+### Haylon Technologies interceptor UAV
+**Project Manager, NOBE** · June 2026 to present
 
-## Experience
+Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone.
 
-**Tarform** · Mechanical Design Engineer Intern (Part-Time) · *Aug 2026 – Oct 2026*
-Production documentation and manufacturing drawings for machined and fabricated motorcycle components in SolidWorks, with GD&T per ASME Y14.5.
+- Lead 6 developers across CAD, hardware, and software, merging a 4-way design competition into one airframe built on M3 heat-set inserts, and presented the work to Haylon at a midpoint review and a final presentation.
+- Ran 3 build sessions: fixed the 3 first-print design failures with a V2 redesign, then brought V2 up in Betaflight, repairing a motor with deformed stator windings and a flight controller shorted by solder.
+- Directed MATLAB FEA on 5 PLA components against a 2.0 safety factor, catching a camera mount failure (SF 0.995 at a 35 m/s impact) and specifying reinforcement before powered flight.
+- Direct development of a Python vision pipeline that locks onto a test drone and reports live distance, bearing, and time to intercept, built to steer the UAV through an ESP32 via Betaflight MSP Override.
 
-**NOBE** · Project Manager, Interceptor UAV · *Jun 2026 – Present*
-Leading 6 developers across CAD and software on a palm-sized interceptor UAV for Haylon Technologies. Fusion 360 airframe integration, plus a Python vision pipeline (YOLO + ByteTrack) for tracking, ranging, and intercept lead-point guidance.
+[Build log, analysis and reviews](https://verma0118.github.io/haylon-fea) · [Project paper (PDF)](https://verma0118.github.io/papers/haylon-interceptor-paper.pdf) · [Intercept sim](https://github.com/Verma0118/haylon-intercept-sim)
 
-**NOBE** · Engineering Lead, Canary Drone Project · *Feb 2026 – May 2026*
-Toroidal propeller redesign (ANSYS Fluent, ~11% thrust efficiency gain at 4–6k RPM; FEA FoS > 2.0) and a modular UAV airframe presented at the Cozad New Venture Challenge.
+## Selected work
 
-**Ghost Electric Motorcycles** · Drivetrain Engineer · *Aug 2025 – Jan 2026*
-Drivetrain frame and rear swingarm in SolidWorks, reverse-engineered from the Kawasaki ZX-6R to match OEM anti-squat and pivot geometry; validated in ANSYS FEA and MATLAB.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://verma0118.github.io/haylon-fea#entry-2"><img src="https://verma0118.github.io/projects/build/assembled-front.jpg" alt="The fully assembled interceptor standing on its landing legs, with the black fuselage, four arms and red motor caps" width="100%"></a>
+      <br><b>Interceptor build</b>
+      <br>Four build entries from printed parts to an airframe that arms in Betaflight and spins all four motors.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://verma0118.github.io/haylon-fea#analysis"><img src="https://verma0118.github.io/projects/fea/camera-stress.png" alt="Von Mises stress plot of the interceptor camera mount under a side impact, peaking near PLA yield at the attachment corner" width="100%"></a>
+      <br><b>Interceptor stress analysis</b>
+      <br>Five MATLAB PDE Toolbox studies; the camera mount came back at a 0.99 safety factor and was flagged for reinforcement.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Verma0118/haylon-intercept-sim"><img src="https://verma0118.github.io/projects/sim-guidance.jpg" alt="Haylon Intercept Sim during the guidance phase, with the interceptor tracking an inbound target" width="100%"></a>
+      <br><b>Haylon Intercept Sim</b>
+      <br>Browser simulation of the interceptor's guidance law against straight, weaving, and erratic targets, built before any hardware.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://verma0118.github.io/#simulation-projects"><img src="https://verma0118.github.io/projects/simulink-response.png" alt="Pitch angle response to a step command with sensor noise and a wind disturbance" width="100%"></a>
+      <br><b>Cascaded flight controller</b>
+      <br>Simulink rate/angle PID for a multi-axis UAV, cutting peak overshoot from 40% to 10%.
+    </td>
+  </tr>
+</table>
 
----
+## Previous work
 
-## Projects
+**Tarform** · Mechanical Design Engineer Intern (Part-Time) · Aug 2026 to Oct 2026<br>
+Manufacturing drawings and GD&T (ASME Y14.5) in SolidWorks for machined and fabricated motorcycle components, including a back rack assembly.
 
-- **[Haylon Intercept Sim](https://github.com/Verma0118/haylon-intercept-sim)**: browser sim of the interceptor control loop (launch detect → stabilize → track → guide), plus the host-side vision and control stack.
-- **Actuator-Limited Flight Controller** (Simulink): cascaded rate/angle PID for a multi-axis UAV, overshoot cut from 40% to 10%, with actuator saturation and anti-windup characterization.
-- **Parametric Airfoil Structural Analysis** (MATLAB + Fusion 360): NACA 0012 FEA with a mesh convergence study that found and fixed a stress singularity.
-- **Cantilever Bracket FEA**: hand calcs vs. FEA, caught a 10x load-application error and reconciled results to within 10%.
-- **[TVC Simulator](https://github.com/Verma0118/TVC_Simulator_V1)**: thrust vector control simulator.
+**NOBE** · Engineering Lead, Canary Drone Project · Feb 2026 to May 2026<br>
+Toroidal propeller redesign in Fusion 360 (~11% thrust efficiency gain at 4 to 6k RPM in ANSYS Fluent, FEA FoS above 2.0) and a modular UAV airframe presented at the Cozad New Venture Challenge.
 
----
+**Ghost Electric Motorcycles** · Drivetrain Engineer · Aug 2025 to Jan 2026<br>
+Drivetrain frame and rear swingarm in SolidWorks, reverse-engineered from the 2010 Kawasaki ZX-6R to match OEM anti-squat and pivot geometry, validated in ANSYS FEA and MATLAB.
+
+## Software
+
+| Project | What it does |
+| --- | --- |
+| [Haylon Intercept Sim](https://github.com/Verma0118/haylon-intercept-sim) | Guidance-law simulation for the interceptor, in the browser |
+| [Volant Compliance Autopilot](https://volant-compliance.vercel.app/) | Turns a drone walkaround video into a Part 135-style compliance log (live demo) |
+| [email-agent](https://github.com/Verma0118/email-agent) | Claude Code agent for students: coffee-chat outreach (draft only) and a job search pipeline |
+| [nobe-email-agent](https://github.com/Verma0118/nobe-email-agent) | Finds client companies and drafts outreach for NOBE's committees, with a shared brain so no one is emailed twice |
+| [TVC Simulator](https://github.com/Verma0118/TVC_Simulator_V1) | Thrust vector control simulator in Python |
 
 ## Toolbox
 
-**CAD & Design:** Siemens NX, SolidWorks, Fusion 360, Onshape, GD&T (ASME Y14.5), 3D printing
-**Simulation & Analysis:** ANSYS FEA, ANSYS Fluent, MATLAB (PDE Toolbox), Simulink
-**Software:** Python (NumPy, Matplotlib, OpenCV, YOLO), MATLAB
+**CAD & Design:** Siemens NX, SolidWorks, Fusion 360, Onshape, GD&T (ASME Y14.5), 3D printing (PLA, ABS)<br>
+**Simulation & Analysis:** ANSYS FEA, ANSYS Fluent, MATLAB (PDE Toolbox), Simulink<br>
+**Software:** Python (NumPy, Matplotlib, OpenCV, YOLO), MATLAB, TypeScript, React

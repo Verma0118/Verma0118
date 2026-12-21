@@ -1,10 +1,10 @@
 <a href="https://verma0118.github.io"><img src="assets/header.svg" alt="Aarav Verma. Aerospace Engineering at UIUC with a minor in Computer Science. UAV hardware, structural analysis, and the software that flies it. Currently project manager on the Haylon Technologies interceptor UAV at NOBE." width="100%"></a>
 
 <p align="center">
-  <a href="https://verma0118.github.io"><img alt="Portfolio: verma0118.github.io" src="assets/btn-portfolio.svg" height="46"></a>
-  <a href="https://verma0118.github.io/resume.pdf"><img alt="Resume (PDF)" src="assets/btn-resume.svg" height="46"></a>
-  <a href="https://www.linkedin.com/in/aaravverma0118"><img alt="LinkedIn: aaravverma0118" src="assets/btn-linkedin.svg" height="46"></a>
-  <a href="mailto:aarav.verma.eng0118@gmail.com"><img alt="Email" src="assets/btn-email.svg" height="46"></a>
+  <a href="https://verma0118.github.io"><img alt="Portfolio: verma0118.github.io" src="assets/btn-portfolio.svg" height="38"></a>
+  <a href="https://verma0118.github.io/resume.pdf"><img alt="Resume (PDF)" src="assets/btn-resume.svg" height="38"></a>
+  <a href="https://www.linkedin.com/in/aaravverma0118"><img alt="LinkedIn: aaravverma0118" src="assets/btn-linkedin.svg" height="38"></a>
+  <a href="mailto:aarav.verma.eng0118@gmail.com"><img alt="Email" src="assets/btn-email.svg" height="38"></a>
 </p>
 
 ## Currently working on

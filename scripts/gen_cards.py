@@ -41,11 +41,29 @@ def measure(text, size, weight=400):
     return font.getlength(text)
 
 
-FONTS = f"""
-@font-face{{font-family:News;src:url(data:font/woff2;base64,{b64(NEWS)}) format("woff2");font-weight:200 800}}
-@font-face{{font-family:Hank;src:url(data:font/woff2;base64,{b64(HANK)}) format("woff2");font-weight:100 900}}
-"""
-REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}.hold{opacity:1!important}}"
+from fontTools import subset as _subset
+
+
+def _sub(path, chars):
+    f = TTFont(path)
+    opts = _subset.Options(); opts.flavor = "woff2"; opts.layout_features = ["*"]
+    sub = _subset.Subsetter(opts); sub.populate(text=chars + " "); sub.subset(f)
+    f.flavor = "woff2"; buf = io.BytesIO(); f.save(buf)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def fonts(news_text="", hank_text=""):
+    css = ""
+    if news_text:
+        css += f'@font-face{{font-family:News;src:url(data:font/woff2;base64,{_sub(NEWS, news_text)}) format("woff2");font-weight:200 800}}'
+    if hank_text:
+        css += f'@font-face{{font-family:Hank;src:url(data:font/woff2;base64,{_sub(HANK, hank_text)}) format("woff2");font-weight:100 900}}'
+    return css
+
+
+ALL = "".join(chr(c) for c in range(32, 127)) + "·●’"
+FONTS = fonts(ALL, ALL)
+REDUCED = "text{text-rendering:geometricPrecision}@media (prefers-reduced-motion: reduce){*{animation:none!important}.hold{opacity:1!important}}"
 
 
 def jpg_b64(path, maxw):
@@ -60,13 +78,25 @@ def jpg_b64(path, maxw):
 # ── Header: name on the left, the interceptor under a tracking HUD ────────
 def header():
     W, H = 1280, 420
-    img, (iw, ih) = jpg_b64(f"{ROOT}/pdf/figures/interceptor.jpg", 900)
-    # image placement: height 470, right aligned like the static banner
-    dh = 470
-    dw = dh * iw / ih
-    ix, iy = W - dw + 10, -26
-    # lock box around the airframe (measured on the render)
-    bx, bw = ix + dw * 0.17, dw * 0.66
+    # 120-frame turntable of the real GLB, pre-composited on graphite (opaque
+    # WebP is ~6 KB a frame; alpha would be ~4x). Rendered by turn.mjs.
+    FR = os.environ.get("FRAMES", "/private/tmp/frames120")
+    N, PX, D, PERIOD = 120, 560, 420, 10.0
+    ix, iy = W - D - 50, (H - D) / 2
+    frames = []
+    for k in range(N):
+        im = Image.open(f"{FR}/f{k:03d}.png").convert("RGBA").resize((PX, PX), Image.LANCZOS)
+        bg = Image.new("RGBA", (PX, PX), (0x23, 0x26, 0x2B, 255)); bg.alpha_composite(im)
+        buf = io.BytesIO(); bg.convert("RGB").save(buf, "WEBP", quality=68, method=4)
+        frames.append(base64.b64encode(buf.getvalue()).decode())
+    step = PERIOD / N
+    pct = 100 / N
+    turn = "".join(
+        f'<image class="fr" style="animation-delay:{k*step:.4f}s" href="data:image/webp;base64,{b}" x="{ix}" y="{iy}" width="{D}" height="{D}"/>'
+        for k, b in enumerate(frames))
+    # reduced motion: show the first frame only
+    still = f'<image class="still" href="data:image/webp;base64,{frames[0]}" x="{ix}" y="{iy}" width="{D}" height="{D}"/>'
+    bx, bw = ix + 6, D - 12
     by, bh = 24, H - 48
     c = 26  # bracket arm length
     def brackets():
@@ -74,47 +104,29 @@ def header():
         for (x, y, dx, dy) in [(bx, by, 1, 1), (bx + bw, by, -1, 1), (bx, by + bh, 1, -1), (bx + bw, by + bh, -1, -1)]:
             p.append(f'M{x + dx*c:.1f},{y:.1f} H{x:.1f} V{y + dy*c:.1f}')
         return " ".join(p)
-    grid = "".join(
-        f'<line x1="{x}" y1="0" x2="{x}" y2="{H}"/>' for x in range(800, W, 40)
-    ) + "".join(f'<line x1="780" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(20, H, 40))
-    readouts = [("BUILD", "4 entries"), ("FEA", "5 studies"), ("SF FLAGGED", "0.995"), ("PAPER", "31 pages")]
-    ro = ""
-    for k, (a, b) in enumerate(readouts):
-        y = 92 + k * 52
-        ro += (f'<g class="ro hold" style="animation-delay:{1.6 + k*0.25:.2f}s">'
-               f'<text x="{W-40}" y="{y}" class="rk" text-anchor="end">{a}</text>'
-               f'<text x="{W-40}" y="{y+22}" class="rv" text-anchor="end">{b}</text></g>')
-    roles = ["UAV hardware", "Structural analysis", "Flight software"]
-    cyc = "".join(
-        f'<text x="72" y="300" class="role" style="animation-delay:{k*3}s">{r}</text>' for k, r in enumerate(roles)
-    )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
 <title id="t">Aarav Verma</title>
 <desc id="d">Aerospace Engineering at UIUC with a minor in Computer Science. UAV hardware, structural analysis and flight software. Currently project manager on the Haylon Technologies interceptor UAV at NOBE.</desc>
 <style>{FONTS}
-.k{{font:400 20px Hank;fill:{INK2};letter-spacing:.01em}}
-.n{{font:300 96px News;fill:{INK};letter-spacing:-.025em}}
-.s{{font:400 23px Hank;fill:#D9D5CC}}
-.role{{font:500 23px Hank;fill:{ACC};opacity:0;animation:role 9s infinite}}
-@keyframes role{{0%{{opacity:0;transform:translateY(8px)}}4%,30%{{opacity:1;transform:none}}34%,100%{{opacity:0;transform:translateY(-6px)}}}}
-.c{{font:400 19px Hank;fill:{INK2}}} .cb{{font-weight:500;fill:{INK}}}
+.k{{font:450 20px Hank;fill:{INK2};letter-spacing:.01em}}
+.n{{font:340 96px News;fill:{INK};letter-spacing:-.025em}}
+.s{{font:450 23px Hank;fill:#D9D5CC}}
+.c{{font:450 19px Hank;fill:{INK2}}} .cb{{font-weight:500;fill:{INK}}}
 .dot{{fill:{ACC};animation:pulse 2.4s ease-in-out infinite}}
 @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
-.grid line{{stroke:{INK};stroke-opacity:.045;stroke-width:1}}
+.fr{{opacity:0;animation:fr {PERIOD}s step-end infinite}}
+@keyframes fr{{0%{{opacity:1}}{pct:.4f}%,100%{{opacity:0}}}}
+.still{{opacity:0}}
+@media (prefers-reduced-motion: reduce){{.fr{{display:none}}.still{{opacity:1}}}}
 .br{{fill:none;stroke-width:2.5;stroke-linecap:square;transform-box:fill-box;transform-origin:center;animation:lock 6s cubic-bezier(.16,1,.3,1) infinite}}
 @keyframes lock{{0%{{transform:scale(1.22);stroke:{INK2};opacity:0}}8%{{opacity:1}}24%{{transform:scale(1);stroke:{INK2}}}27%,92%{{transform:scale(1);stroke:{ACC};opacity:1}}100%{{transform:scale(1);opacity:0}}}}
 .lk{{font:600 15px Hank;letter-spacing:.14em;fill:{ACC};opacity:0;animation:lk 6s infinite}}
 @keyframes lk{{0%,26%{{opacity:0}}30%,92%{{opacity:1}}100%{{opacity:0}}}}
 .ch{{stroke:{ACC};stroke-width:1;stroke-opacity:.5;opacity:0;animation:lk 6s infinite}}
-.rk{{font:600 12px Hank;letter-spacing:.16em;fill:{INK2}}}
-.rv{{font:500 19px Hank;fill:{INK}}}
-.ro{{opacity:0;animation:ro .8s ease-out forwards}}
-@keyframes ro{{to{{opacity:1}}}}
 {REDUCED}
 </style>
 <rect width="{W}" height="{H}" fill="{G}"/>
-<g class="grid">{grid}</g>
-<image href="data:image/jpeg;base64,{img}" x="{ix:.1f}" y="{iy}" width="{dw:.1f}" height="{dh}"/>
+{still}{turn}
 <path class="br" d="{brackets()}"/>
 <line class="ch" x1="{bx+bw/2:.1f}" y1="{by+bh/2-14:.1f}" x2="{bx+bw/2:.1f}" y2="{by+bh/2+14:.1f}"/>
 <line class="ch" x1="{bx+bw/2-14:.1f}" y1="{by+bh/2:.1f}" x2="{bx+bw/2+14:.1f}" y2="{by+bh/2:.1f}"/>
@@ -146,8 +158,8 @@ def numbers():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
 <title id="t">Haylon interceptor by the numbers: 6 developers led, 3 build sessions, 5 FEA studies reviewed, a 0.995 safety factor caught, and a 31-page project paper.</title>
 <style>{FONTS}
-.v{{font:300 64px News;fill:{INK};letter-spacing:-.02em}} .a{{fill:{ACC}}}
-.l{{font:400 19px Hank;fill:{INK2}}}
+.v{{font:340 64px News;fill:{INK};letter-spacing:-.02em}} .a{{fill:{ACC}}}
+.l{{font:450 19px Hank;fill:{INK2}}}
 .t{{opacity:0;animation:up .9s cubic-bezier(.16,1,.3,1) forwards}}
 @keyframes up{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
 {REDUCED}
@@ -181,7 +193,7 @@ def toolbox():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
 <title id="t">Toolbox. CAD and design: Siemens NX, SolidWorks, Fusion 360, Onshape, GD&amp;T, 3D printing. Simulation and analysis: ANSYS FEA, ANSYS Fluent, MATLAB PDE Toolbox, Simulink. Software: Python, MATLAB, TypeScript, React, OpenCV, Betaflight.</title>
 <style>{FONTS}
-.g{{font:300 26px News;fill:{INK}}}
+.g{{font:360 26px News;fill:{INK}}}
 .i{{font:450 18px Hank;fill:{INK}}}
 .c{{opacity:0;animation:in .6s ease-out forwards}}
 @keyframes in{{to{{opacity:1}}}}
@@ -189,7 +201,31 @@ def toolbox():
 </style><rect width="{W}" height="{H}" fill="{G}"/>{out}</svg>'''
 
 
+# ── Link buttons: one SVG each, so every one can carry its own link ───────
+def button(label, hint):
+    size, hs, pad, gap, h = 17, 17, 22, 10, 46
+    lw = measure(label, size, 500)
+    hw = measure(hint, hs, 450)
+    W = round(pad + lw + gap + hw + 8 + 14 + pad)
+    ax = W - pad - 12
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{label}: {hint}">
+<style>{fonts("", label + hint)}
+text{{text-rendering:geometricPrecision}}
+.a{{font:500 {size}px Hank;fill:{INK}}} .b{{font:450 {hs}px Hank;fill:{INK2}}}
+</style>
+<rect x=".5" y=".5" width="{W-1}" height="{h-1}" fill="{G}" stroke="{INK2}" stroke-opacity=".45"/>
+<text x="{pad}" y="29" class="a">{label}</text>
+<text x="{pad + lw + gap:.1f}" y="29" class="b">{hint}</text>
+<path d="M{ax},{h/2+5} l9,-9 m-6.5,0 h6.5 v6.5" fill="none" stroke="{ACC}" stroke-width="1.6" stroke-linecap="square"/>
+</svg>'''
+
+
+BUTTONS = [("btn-portfolio.svg", "Portfolio", "verma0118.github.io"), ("btn-resume.svg", "Resume", "PDF"),
+           ("btn-linkedin.svg", "LinkedIn", "aaravverma0118"), ("btn-email.svg", "Email", "Say hi")]
+
 os.makedirs(OUT, exist_ok=True)
+for name, label, hint in BUTTONS:
+    open(f"{OUT}/{name}", "w").write(button(label, hint))
 for name, fn in [("header.svg", header), ("numbers.svg", numbers), ("toolbox.svg", toolbox)]:
     s = fn()
     open(f"{OUT}/{name}", "w").write(s)
